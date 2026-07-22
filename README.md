@@ -7,3 +7,18 @@ Specifically, do the following:
    - When a specific file starts processing.
    - Successful chunks/embeddings added or document counts completed.
    - Any errors encountered during individual file processing.
+
+
+import chromadb
+import config
+
+# Initialize the persistent client pointing to your vector store directory
+client = chromadb.PersistentClient(path=config.VECTORSTORE_DIR)
+
+# Fetch your specific collection
+collection = client.get_collection(name=config.CHROMA_DB_NAME)
+
+# Inspect collection metadata and configuration details
+print("Collection Name:", collection.name)
+print("Collection Metadata:", collection.metadata)
+print("Embedding Function Config:", getattr(collection, "_embedding_function", "None configured explicitly"))
